@@ -1,0 +1,41 @@
+{% extends "book/base.html" %}
+{% block title %}{{ book.title }}{% endblock title %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+  <div class="card shadow-lg border-0">
+    <div class="card-header">
+      <h2 class="mb-0">{{ book.title }}</h2>
+    </div>
+    <div class="card-body">
+      <p class="author-name">by {{ book.author }}</p>
+      <p class="card-text mt-3">{{ book.description }}</p>
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <p><strong>Genre:</strong> <span class="badge bg-warning text-dark">{{ book.genre }}</span></p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+        </div>
+      </div>
+
+      <div class="row mt-2">
+        <div class="col-md-6">
+          <p><strong>Published Date:</strong> {{ book.published_date }}</p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Average Rating:</strong> ⭐ {{ book.average_rating }}/5</p>
+        </div>
+      </div>
+    </div>
+
+   <div class="card-footer text-center">
+  <a href="{% url 'book-update' book.pk%}" class="btn btn-dark me-2">Edit</a>
+  <a href="{% url 'book-delete' book.pk%}" class="btn btn-delete">🗑️ Delete</a>
+  <a href="{% url 'book-list' %}" class="btn btn-outline-dark me-2">← Back to List</a>
+    </div>
+
+  </div>
+</div>
+{% endblock content %}

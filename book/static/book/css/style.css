@@ -1,0 +1,385 @@
+/* ------------------ Body & Layout ------------------ */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  background-color: #070738;
+  color: #fff;
+}
+
+/* ------------------ Content ------------------ */
+.content {
+  flex: 1;               /* takes all remaining vertical space */
+  padding-top: 90px;     /* offset for fixed navbar */
+  padding-bottom: 2rem;
+}
+
+/* ------------------ Navbar ------------------ */
+.navbar {
+  background: linear-gradient(90deg, #ff5e00, #6610f2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  color: white !important;
+}
+
+.navbar-nav .nav-link {
+  color: #f8f9fa !important;
+  margin-left: 15px;
+  transition: color 0.25s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffdd57 !important;
+}
+
+/* ------------------ Forms ------------------ */
+form {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  margin: 40px auto;
+  color: #212529;
+}
+
+/* ------------------ Footer ------------------ */
+footer {
+  margin-top: auto;      /* sticky footer */
+  background: #212529;
+  color: #f1f1f1;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+}
+
+/* ------------------ Reduced Motion ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ---------- Book List Cards ---------- */
+.book-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.book-card .card-title {
+  color: #6610f2; /* purple tone matching navbar */
+  font-weight: 600;
+}
+
+.book-card .card-text {
+  color: #333;
+  font-size: 0.95rem;
+}
+
+/* ---------- View Details Button ---------- */
+.btn-view {
+  background: linear-gradient(90deg, #ff5e00, #6610f2);
+  border: none;
+  color: #fff;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.btn-view:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* ---------- Section Heading ---------- */
+h2.text-light {
+  color: #f8f9fa !important;
+  letter-spacing: 0.5px;
+}
+
+/* hober transition for base.html file */
+/* ---------- Universal Hover Transition (applies across the site) ---------- */
+* {
+  transition: all 0.25s ease-in-out;
+}
+
+/* ---------- Navbar Hover Glow ---------- */
+.navbar-nav .nav-link {
+  position: relative;
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #ff5e00, #6610f2);
+  transition: width 0.3s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffdd57 !important;
+  transform: translateY(-2px);
+}
+
+/* ---------- Global Button Hover ---------- */
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+
+/* ===== Navbar Font & Hover Enhancement ===== */
+.navbar-brand {
+  font-size: 1.6rem; /* increased brand size */
+  letter-spacing: 0.5px;
+}
+
+.navbar-nav .nav-link {
+  font-size: 1.1rem; /* increased nav link size */
+  padding: 10px 15px;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffdd57 !important;
+  transform: scale(1.08);
+  transition: all 0.2s ease-in-out;
+}
+
+/* book_detail css */
+/* ---------- Book Detail Page Styles (Vibrant Version with Author Fix) ---------- */
+
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: #ffffff;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(255, 94, 0, 0.25);
+}
+
+.card-header {
+  background: linear-gradient(90deg, #ff7a00, #7a2ff2);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.card-body h5 {
+  color: #7a2ff2;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  margin-bottom: 0.4rem;
+}
+
+/* 🔸 Author name — vibrant and visible */
+.card-body .author-name {
+  color: #ff5e00; /* bright orange to contrast with purple */
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  margin-bottom: 0.8rem;
+  display: inline-block;
+}
+/* Force visible and vibrant author text */
+.author-name {
+  color: #ff3d00 !important;       /* bright orange-red */
+  font-weight: 700 !important;
+  font-size: 1.25rem;
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+.card-body p {
+  color: #1a1a1a;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.card-body .row span {
+  color: #333;
+  font-weight: 600;
+}
+
+.card-footer {
+  background: #f3f3f3;
+  font-size: 0.95rem;
+  color: #333;
+  border-top: 1px solid #ddd;
+}
+
+.btn-dark {
+  background: linear-gradient(90deg, #7a2ff2, #ff7a00);
+  border: none;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: white;
+  transition: all 0.25s ease;
+}
+
+.btn-dark:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 94, 0, 0.35);
+}
+
+.btn-outline-dark {
+  color: #7a2ff2;
+  border-color: #7a2ff2;
+  font-weight: 500;
+}
+
+.btn-outline-dark:hover {
+  background-color: #7a2ff2;
+  color: #fff;
+  border-color: #7a2ff2;
+}
+
+.badge.bg-warning {
+  background: linear-gradient(90deg, #ffcc00, #ff8c00) !important;
+  color: #212529;
+  font-weight: 700;
+  padding: 0.5em 0.8em;
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .card-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .card-body p {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+}
+/* --- Delete Button (Elegant Red) --- */
+.btn-delete {
+  background-color: #8b1e3f !important;   /* deep red-wine tone */
+  border: none !important;
+  color: #fff !important;
+  transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+  background-color: #a7264d !important;   /* slightly brighter hover */
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(167, 38, 77, 0.4);
+}
+
+
+/* filter css */
+/* ---------- Genre Filter Container ---------- */
+.genre-filter {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* ---------- Button Group ---------- */
+.genre-filter .btn-group .btn {
+    margin: 0 5px;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid #0d6efd;
+    background-color: #fff;
+    color: #0d6efd;
+}
+
+.genre-filter .btn-group .btn:hover {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.genre-filter .btn-group .btn.active {
+    background-color: #0d6efd;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ---------- Genre Filter Buttons ---------- */
+.genre-filter {
+  text-align: center;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.genre-filter .btn {
+  border-radius: 25px;
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid #6610f2; /* match navbar gradient start color */
+  background: rgba(255, 255, 255, 0.1); /* semi-transparent */
+  color: #fff;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px); /* glassy effect */
+}
+
+.genre-filter .btn:hover {
+  background: linear-gradient(90deg, #ff5e00, #6610f2);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 94, 0, 0.35);
+}
+
+.genre-filter .btn.active {
+  background: linear-gradient(90deg, #ff5e00, #6610f2);
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(255, 94, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+
+.toast {
+  transform: translateY(-100%);
+  animation: slideDown 0.5s forwards;
+}
+
+@keyframes slideDown {
+  to { transform: translateY(0); }
+}
+

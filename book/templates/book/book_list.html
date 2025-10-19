@@ -1,0 +1,82 @@
+{% extends "book/base.html" %}
+{% block title %}Book List{% endblock title %}
+{% block content %}
+{% if messages %}
+<div class="position-fixed top-0 start-50 translate-middle-x mt-3" style="z-index: 2000; width: 90%; max-width: 500px;">
+  {% for message in messages %}
+    <div class="toast align-items-center text-white border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" style="
+          background: linear-gradient(90deg, #28a745, #20c997); 
+          font-weight: 600;
+          border-radius: 10px;
+          text-align: center;
+          box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        ">
+          {{ message }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+    toastElList.map(function(toastEl) {
+      var toast = new bootstrap.Toast(toastEl, { delay: 4000 }); 
+      toast.show();
+    });
+  });
+</script>
+{% endif %}
+
+
+
+
+<div class="container mt-4">
+  <h2 class="text-center text-light mb-4">📚 Available Books</h2>   
+  <!-- Genre Filter as Buttons -->
+  <div class="row mb-4 genre-filter">
+    <div class="col text-center">
+      <div class="btn-group" role="group">
+        <a href="{% url 'book-list' %}" class="btn btn-outline-primary {% if not request.GET.genre %}active{% endif %}">
+          All
+        </a>
+        {% for g in genres %}
+          <a href="?genre={{ g }}" class="btn btn-outline-primary {% if request.GET.genre == g %}active{% endif %}">
+            {{ g|capfirst }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Cards -->
+
+  <div class="row">
+    {% for book in books %}
+      <div class="col-md-4 mb-4">
+        <div class="card book-card h-100">                          <!-- ✨ .book-card -->
+          <div class="card-body">
+            <h5 class="card-title">{{ book.title }}</h5>             <!-- ✨ .card-title -->
+            <p class="card-text"><strong>Author:</strong> {{ book.author }}</p>  <!-- ✨ .card-text -->
+            <p class="card-text text-muted">
+              {{ book.description|truncatechars:100 }}
+            </p>
+          </div>
+          <div class="card-footer bg-transparent border-0 text-center">
+            <a href="{% url 'book-detail' book.pk%}" class="btn btn-view btn-sm"> <!-- ✨ .btn-view -->
+              View Details
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-light">No books available yet.</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock content %}
